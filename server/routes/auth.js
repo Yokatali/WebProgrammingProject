@@ -2,6 +2,7 @@ import { Router } from "express";
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import User from "../models/User.js";
+import { requireAuth } from '../middleware/auth.js';
 
 const router = Router();
 
@@ -74,6 +75,10 @@ router.post("/login", async (req, res) => {
   }
 
   res.json({ token: createToken(user), user: publicUser(user) });
+});
+
+router.get('/me', requireAuth, (req, res) => {
+  res.json({ user: publicUser(req.user) });
 });
 
 export default router;
