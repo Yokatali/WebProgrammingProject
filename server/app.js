@@ -1,15 +1,18 @@
-import express from 'express';
-import cors from 'cors';
-import { notFound, errorHandler } from './middleware/errorHandler.js';
+import express from "express";
+import cors from "cors";
+import { notFound, errorHandler } from "./middleware/errorHandler.js";
+import authRoutes from "./routes/auth.js";
 
 const app = express();
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: process.env.CLIENT_URL || "http://localhost:5173" }));
 app.use(express.json());
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok' });
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
 });
+
+app.use("/api/auth", authRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
