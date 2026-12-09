@@ -4,6 +4,7 @@ import { notFound, errorHandler } from "./middleware/errorHandler.js";
 import authRoutes from "./routes/auth.js";
 import companyRoutes from './routes/companies.js';
 import applicationRoutes from './routes/applications.js';
+import reviewRoutes from "./routes/reviews.js";
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.use("/api/auth", authRoutes);
 app.use('/api/companies', companyRoutes);
 
 app.use('/api/applications', applicationRoutes);
+app.use("/api/reviews", reviewRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
