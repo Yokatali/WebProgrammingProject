@@ -50,6 +50,32 @@ router.get("/", async (req, res) => {
   res.json(applications);
 });
 
+router.get("/stats", async (req, res) => {
+  const grouped = await Application.aggregate([
+    { $match: { user: req.user._id } },
+    { $group: { _id: "$status", count: { $sum: 1 } } },
+  ]);
+
+  const counts = {};
+  for (const status of STATUSES) counts[status] = 0;
+  for (const row of grouped) counts[row._id] = row.count;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const limit = new Date(today);
+  limit.setDate(limit.getDate() + 14);
+
+  const upcoming = await Application.find({
+    user: req.user._id,
+    deadline: { $gte: today, $lte: limit },
+  })
+    .populate("company", "name")
+    .sort({ deadline: 1 });
+
+  const total = Object.values(counts).reduce((sum, n) => sum + n, 0);
+  res.json({ total, counts, upcoming });
+});
+
 router.get("/:id", async (req, res) => {
   const application = await Application.findOne({
     _id: req.params.id,
