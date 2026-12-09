@@ -3,6 +3,7 @@ import cors from "cors";
 import { notFound, errorHandler } from "./middleware/errorHandler.js";
 import authRoutes from "./routes/auth.js";
 import companyRoutes from './routes/companies.js';
+import applicationRoutes from './routes/applications.js';
 
 const app = express();
 
@@ -16,6 +17,8 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 
 app.use('/api/companies', companyRoutes);
+
+app.use('/api/applications', applicationRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
