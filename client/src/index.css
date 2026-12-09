@@ -143,3 +143,10 @@ h3 {
   justify-content: center;
   margin-top: 24px;
 }
+
+.error {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #fdecec;
+  color: var(--danger);
+}
