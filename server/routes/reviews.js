@@ -56,4 +56,37 @@ router.post("/", async (req, res) => {
   res.status(201).json(review);
 });
 
+router.put("/:id", async (req, res) => {
+  const review = await Review.findOne({ _id: req.params.id, user: req.user._id });
+  if (!review) {
+    return res.status(404).json({ message: "Review not found" });
+  }
+
+  const fields = ["rating", "department", "internshipYear", "paid", "comment"];
+  for (const field of fields) {
+    if (req.body[field] !== undefined) {
+      review[field] = req.body[field];
+    }
+  }
+  await review.save();
+  await review.populate("user", "name");
+  res.json(review);
+});
+
+router.delete("/:id", async (req, res) => {
+  const review = await Review.findById(req.params.id);
+  if (!review) {
+    return res.status(404).json({ message: "Review not found" });
+  }
+
+  const isOwner = review.user.equals(req.user._id);
+  const isAdmin = req.user.role === "admin";
+  if (!isOwner && !isAdmin) {
+    return res.status(403).json({ message: "You can only delete your own review" });
+  }
+
+  await review.deleteOne();
+  res.json({ message: "Review deleted" });
+});
+
 export default router;
