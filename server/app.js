@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.js";
 import companyRoutes from './routes/companies.js';
 import applicationRoutes from './routes/applications.js';
 import reviewRoutes from "./routes/reviews.js";
+import userRoutes from "./routes/users.js";
 
 const app = express();
 
@@ -21,6 +22,7 @@ app.use('/api/companies', companyRoutes);
 
 app.use('/api/applications', applicationRoutes);
 app.use("/api/reviews", reviewRoutes);
+app.use("/api/users", userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);
