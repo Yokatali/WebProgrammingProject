@@ -336,20 +336,22 @@ textarea:focus {
 }
 
 .badge {
-  padding: 6px 10px;
+  padding: 6px 32px 6px 14px;
   border: none;
   border-radius: 999px;
   color: #fff;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E");
+  background-position: right 12px center;
 }
 
-.badge-planned { background: var(--planned); }
-.badge-applied { background: var(--applied); }
-.badge-interview { background: var(--interview); }
-.badge-offer { background: var(--offer); }
-.badge-rejected { background: var(--rejected); }
+.badge-planned { background-color: var(--planned); }
+.badge-applied { background-color: var(--applied); }
+.badge-interview { background-color: var(--interview); }
+.badge-offer { background-color: var(--offer); }
+.badge-rejected { background-color: var(--rejected); }
 
 .actions a {
   margin-right: 16px;
@@ -393,4 +395,13 @@ textarea:focus {
   .filter-bar {
     grid-template-columns: 1fr;
   }
+}
+
+/* select okunu kendimiz ciziyoruz, kenara yapismasin diye */
+select {
+  appearance: none;
+  padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236b7280' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
 }
