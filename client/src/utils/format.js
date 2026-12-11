@@ -1,6 +1,5 @@
 export const STATUSES = ["Planned", "Applied", "Interview", "Offer", "Rejected"];
 
-// "2026-12-20T00:00:00.000Z" -> "20.12.2026"
 export function formatDate(value) {
   if (!value) return "-";
   const date = new Date(value);

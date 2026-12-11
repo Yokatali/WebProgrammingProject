@@ -14,7 +14,6 @@ function Applications() {
   const [toDelete, setToDelete] = useState(null);
   const [actionError, setActionError] = useState("");
 
-  // filtreler degisince adres degisir, useApi tekrar yukler
   const params = new URLSearchParams(filters).toString();
   const { data: applications, setData, loading, error } = useApi(`/applications?${params}`);
 
