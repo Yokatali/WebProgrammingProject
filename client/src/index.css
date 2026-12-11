@@ -468,3 +468,72 @@ select {
     grid-template-columns: 1fr;
   }
 }
+
+.company-header {
+  margin: 12px 0 24px;
+}
+
+.company-header p {
+  margin: 0 0 8px;
+}
+
+.rating-summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.stars {
+  display: inline-flex;
+}
+
+.star {
+  padding: 0 2px;
+  border: none;
+  background: none;
+  font-size: 22px;
+  line-height: 1;
+  color: var(--border);
+  cursor: pointer;
+}
+
+.star.filled {
+  color: #f59e0b;
+}
+
+.star:disabled {
+  cursor: default;
+}
+
+.form-page section {
+  margin-bottom: 24px;
+}
+
+.review {
+  margin-bottom: 12px;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.review .actions button {
+  margin-right: 16px;
+}
+
+.form .checkbox {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+}
+
+.rating-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
