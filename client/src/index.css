@@ -420,3 +420,51 @@ select {
   margin: -6px 0 0;
   font-size: 14px;
 }
+
+.success {
+  padding: 10px 12px;
+  border-radius: var(--radius);
+  background: #e8f7ee;
+  color: var(--offer);
+}
+
+.suggest-form {
+  margin-bottom: 16px;
+}
+
+.company-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.company-card {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+}
+
+.company-card:hover {
+  border-color: var(--primary);
+}
+
+.company-card h3 {
+  margin: 0 0 4px;
+}
+
+.company-card p {
+  margin: 0;
+}
+
+@media (max-width: 900px) {
+  .company-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .company-grid {
+    grid-template-columns: 1fr;
+  }
+}
