@@ -12,6 +12,13 @@ function escapeRegex(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+function nameTaken(name, exceptId) {
+  const regex = new RegExp(`^${escapeRegex(name.trim())}$`, "i");
+  const filter = { name: regex };
+  if (exceptId) filter._id = { $ne: exceptId };
+  return Company.exists(filter);
+}
+
 router.get("/", async (req, res) => {
   const { q, sector, city } = req.query;
   const filter = { status: "approved" };
@@ -49,6 +56,10 @@ router.post("/", async (req, res) => {
     return res.status(400).json({ message: "Company name is required" });
   }
 
+  if (await nameTaken(name)) {
+    return res.status(400).json({ message: "This company already exists" });
+  }
+
   const isAdmin = req.user.role === "admin";
   const company = await Company.create({
     name,
@@ -64,6 +75,10 @@ router.post("/", async (req, res) => {
 
 router.put("/:id", requireAdmin, async (req, res) => {
   const { name, sector, city, website, status } = req.body;
+  if (name && (await nameTaken(name, req.params.id))) {
+    return res.status(400).json({ message: "This company already exists" });
+  }
+
   const company = await Company.findByIdAndUpdate(
     req.params.id,
     { name, sector, city, website, status },
