@@ -537,3 +537,7 @@ select {
   font-size: 14px;
   font-weight: 600;
 }
+
+.profile-card {
+  margin-bottom: 20px;
+}
