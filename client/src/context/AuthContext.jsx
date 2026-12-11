@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import { apiRequest } from "../api.js";
+import Loading from "../components/Loading.jsx";
 
 const AuthContext = createContext(null);
 
@@ -29,8 +30,8 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, setUser, loading, login, logout }}>
-      {children}
+    <AuthContext.Provider value={{ user, setUser, login, logout }}>
+      {loading ? <Loading /> : children}
     </AuthContext.Provider>
   );
 }

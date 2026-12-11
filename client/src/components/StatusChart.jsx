@@ -16,7 +16,7 @@ function StatusChart({ counts }) {
     <ResponsiveContainer width="100%" height={260}>
       <BarChart data={data}>
         <CartesianGrid strokeDasharray="3 3" vertical={false} />
-        <XAxis dataKey="status" />
+        <XAxis dataKey="status" interval={0} tick={{ fontSize: 12 }} />
         <YAxis allowDecimals={false} />
         <Tooltip />
         <Bar dataKey="count" radius={[6, 6, 0, 0]}>
