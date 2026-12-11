@@ -91,12 +91,12 @@ function AdminCompanies({ onChange }) {
                     <td>
                       {company.name}
                       {company.suggestedBy && (
-                        <div className="muted small">by {company.suggestedBy.name}</div>
+                        <div className="muted suggested-by">by {company.suggestedBy.name}</div>
                       )}
                     </td>
                     <td>{company.sector || "-"}</td>
                     <td>{company.city || "-"}</td>
-                    <td>{company.website || "-"}</td>
+                    <td className="website-cell">{company.website || "-"}</td>
                     <td>{company.status}</td>
                     <td className="actions">
                       {company.status === "pending" && (

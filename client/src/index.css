@@ -576,8 +576,19 @@ select {
 }
 
 .table input {
-  width: 140px;
+  width: 110px;
   padding: 6px 8px;
+}
+
+.suggested-by {
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.table .website-cell {
+  max-width: 200px;
+  white-space: normal;
+  word-break: break-all;
 }
 
 .table .comment-cell {
