@@ -353,7 +353,8 @@ textarea:focus {
 .badge-offer { background-color: var(--offer); }
 .badge-rejected { background-color: var(--rejected); }
 
-.actions a {
+.actions a,
+.actions button {
   margin-right: 16px;
 }
 
@@ -520,10 +521,6 @@ select {
   align-items: center;
 }
 
-.review .actions button {
-  margin-right: 16px;
-}
-
 .form .checkbox {
   flex-direction: row;
   align-items: center;
@@ -540,4 +537,62 @@ select {
 
 .profile-card {
   margin-bottom: 20px;
+}
+
+.admin-stats {
+  grid-template-columns: repeat(5, 1fr);
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 10px 14px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: none;
+  font: inherit;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.tab.active {
+  color: var(--text);
+  font-weight: 600;
+  border-bottom-color: var(--primary);
+}
+
+.admin-filter {
+  grid-template-columns: 260px;
+}
+
+.link-button.approve {
+  color: var(--offer);
+  font-weight: 600;
+}
+
+.table input {
+  width: 140px;
+  padding: 6px 8px;
+}
+
+.table .comment-cell {
+  max-width: 320px;
+  white-space: normal;
+}
+
+@media (max-width: 900px) {
+  .admin-stats {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
