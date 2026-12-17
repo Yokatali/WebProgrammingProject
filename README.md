@@ -2,6 +2,8 @@
 
 InternTrack is a web app where students track their internship applications and read reviews about companies from other students.
 
+**GitHub repository:** https://github.com/Yokatali/WebProgrammingProject
+
 ## Features
 
 - Register, log in, log out and edit your profile
@@ -41,6 +43,11 @@ InternTrack/
 ## Getting Started
 
 You need Node.js and a MongoDB Atlas connection string.
+
+```bash
+git clone https://github.com/Yokatali/WebProgrammingProject.git
+cd WebProgrammingProject
+```
 
 ### 1. Server
 
